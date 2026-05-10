@@ -114,15 +114,30 @@ def collect_dataset(n_rows: Optional[int] = None) -> list[dict]:
         log.info("datasets unavailable — generating %d dummy rows for CI.", n_rows or 10)
         return _generate_dummy_rows(n_rows or 10)
 
+    # Check for locally downloaded alpaca_data.json first (avoids HF auth requirement)
+    local_json = Path("data_pipeline") / "alpaca_raw" / "alpaca_data.json"
+    if local_json.exists():
+        import json as _json
+        log.info("Loading Alpaca from local file: %s", local_json)
+        with local_json.open("r", encoding="utf-8") as fh:
+            rows = _json.load(fh)
+        if n_rows is not None:
+            rows = rows[:n_rows]
+        log.info("Loaded %d rows from local alpaca_data.json.", len(rows))
+        return rows
+
+    # Fallback: try HF Hub (requires auth for gated repos)
     log.info("Downloading dataset: %s", HF_DATASET)
-    ds: Dataset = load_dataset(HF_DATASET, split="train")
-
-    if n_rows is not None:
-        ds = ds.select(range(min(n_rows, len(ds))))
-
-    rows = [dict(r) for r in ds]
-    log.info("Collected %d rows from %s.", len(rows), HF_DATASET)
-    return rows
+    try:
+        ds: Dataset = load_dataset(HF_DATASET, split="train")
+        if n_rows is not None:
+            ds = ds.select(range(min(n_rows, len(ds))))
+        rows = [dict(r) for r in ds]
+        log.info("Collected %d rows from %s.", len(rows), HF_DATASET)
+        return rows
+    except Exception as exc:
+        log.warning("HF Hub download failed: %s — using dummy rows.", exc)
+        return _generate_dummy_rows(n_rows or 10)
 
 
 def _generate_dummy_rows(n: int) -> list[dict]:

@@ -16,7 +16,7 @@ Assets downloaded:
   3. LoRA / QLoRA reference datasets (optional extras)
 
 Run inside venv:
-  .venv\Scripts\python.exe download_assets.py [--models] [--data] [--all]
+  .venv/Scripts/python.exe download_assets.py [--models] [--data] [--all]
 """
 
 import argparse
@@ -72,7 +72,6 @@ def download_model(
         path = snapshot_download(
             repo_id=repo_id,
             local_dir=str(local_dir),
-            local_dir_use_symlinks=False,
             ignore_patterns=["*.msgpack", "flax_model*", "tf_model*", "rust_model*"],
             max_workers=MAX_WORKERS,       # parallel shard downloads
         )
@@ -207,6 +206,7 @@ def pull_ollama_base() -> None:
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 def main() -> None:
+    global MAX_WORKERS
     parser = argparse.ArgumentParser(description="Parallel asset downloader for AutoPEFT")
     parser.add_argument("--models",  action="store_true", help="Download Qwen2.5-7B-Instruct weights")
     parser.add_argument("--data",    action="store_true", help="Download Stanford Alpaca dataset")
@@ -216,8 +216,6 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=MAX_WORKERS, help=f"Parallel workers (default {MAX_WORKERS})")
     parser.add_argument("--refresh", action="store_true", help="Force re-download even if cached")
     args = parser.parse_args()
-
-    global MAX_WORKERS
     MAX_WORKERS = args.workers
     log.info("Max parallel workers: %d", MAX_WORKERS)
 

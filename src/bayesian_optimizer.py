@@ -53,7 +53,7 @@ try:
     import botorch
     from botorch.fit import fit_gpytorch_mll
     from botorch.models import SingleTaskGP
-    from botorch.acquisition import ExpectedImprovement
+    from botorch.acquisition import LogExpectedImprovement
     from botorch.optim import optimize_acqf
     from gpytorch.mlls import ExactMarginalLogLikelihood
     BOTORCH_AVAILABLE = True
@@ -138,9 +138,10 @@ def compute_eipu(
     Returns:
         (n,) tensor of EIpu values.
     """
-    ei_acqf = ExpectedImprovement(model=gp, best_f=best_f)
+    ei_acqf = LogExpectedImprovement(model=gp, best_f=best_f)
     with torch.no_grad():
-        ei_vals = ei_acqf(candidates.unsqueeze(1))  # (n,)
+        # LogEI returns log-space values; exponentiate to get EI scale for ratio
+        ei_vals = ei_acqf(candidates.unsqueeze(1)).exp()  # (n,)
 
     eipu_vals = torch.zeros_like(ei_vals)
     for i, cand in enumerate(candidates):
@@ -250,7 +251,7 @@ class BayesianOptimizer:
         # Refine with gradient-based optimisation around the best candidate
         try:
             candidate, _ = optimize_acqf(
-                acq_function=ExpectedImprovement(model=gp, best_f=best_f),
+                acq_function=LogExpectedImprovement(model=gp, best_f=best_f),
                 bounds=bounds,
                 q=1,
                 num_restarts=5,
