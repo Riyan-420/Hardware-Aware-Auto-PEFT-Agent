@@ -1,0 +1,52 @@
+# Virtual environment — never commit weights or env binaries
+.venv/
+autopeft_env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Model weights and large binaries
+checkpoints/
+*.bin
+*.safetensors
+*.gguf
+*.pt
+*.pth
+
+# Data files (tracked by DVC instead)
+data_pipeline/processed_alpaca.jsonl
+data_pipeline/*.jsonl
+
+# DVC cache
+.dvc/cache/
+.dvc/tmp/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs and results (keep JSON/CSV structure, ignore plots)
+results_and_logs/vram_telemetry.csv
+results_and_logs/surrogate_loss.png
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Environment variables
+.env
+*.env
+
+# MLflow / wandb artifacts
+mlruns/
+wandb/

@@ -1,0 +1,70 @@
+# ============================================================
+# AutoPEFT_Qwen_Agent — Dependency Manifest
+# Hardware target: NVIDIA RTX 5080 (Blackwell, sm_120) + Intel Core Ultra 9 NPU
+# Python >= 3.11 required
+# ============================================================
+
+# --- Core Deep Learning ---
+torch>=2.6.0
+torchvision>=0.21.0
+torchaudio>=2.6.0
+# Install with CUDA 12.8: pip install torch --index-url https://download.pytorch.org/whl/cu128
+
+# --- Unsloth (Blackwell-optimized PEFT training) ---
+unsloth>=2025.3.0
+unsloth_zoo>=2025.3.0
+
+# --- Transformers ecosystem ---
+transformers>=4.49.0
+peft>=0.14.0
+accelerate>=1.4.0
+bitsandbytes>=0.45.3
+datasets>=3.3.0
+tokenizers>=0.21.0
+sentencepiece>=0.2.0
+
+# --- Bayesian Optimization ---
+botorch>=0.12.0
+gpytorch>=1.13.0
+
+# --- Data Validation ---
+pydantic>=2.10.0
+
+# --- GPU Telemetry ---
+pynvml>=11.5.0
+
+# --- GGUF Export ---
+# llama-cpp-python is used for GGUF conversion validation
+# The actual conversion uses llama.cpp convert scripts (see export_ipex_ollama.py)
+gguf>=0.10.0
+
+# --- Triton (Blackwell NVFP4 kernels) ---
+triton>=3.3.1
+
+# --- Intel IPEX-LLM (NPU inference) ---
+# Install separately per Intel guide:
+# pip install ipex-llm[cpp] --extra-index-url https://pytorch-extension.intel.com/release-whl/stable/cpu/us/
+# Pinned here for reference only:
+# ipex-llm>=2.2.0b
+
+# --- MLOps / Versioning ---
+dvc>=3.59.0
+dvc-s3>=3.2.0  # optional, for remote DVC storage
+
+# --- Logging & Utilities ---
+tqdm>=4.67.0
+numpy>=2.2.0
+pandas>=2.2.0
+matplotlib>=3.10.0
+scipy>=1.15.0
+scikit-learn>=1.6.0
+
+# --- Jupyter ---
+jupyter>=1.1.0
+ipywidgets>=8.1.0
+nbformat>=5.10.0
+
+# --- Code Quality (CI) ---
+flake8>=7.2.0
+black>=25.1.0
+pytest>=8.3.0
