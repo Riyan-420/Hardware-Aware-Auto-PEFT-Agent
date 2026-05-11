@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "trial_id": 1,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.017623431980609894,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "precision": "4bit_nf4",
+    "perplexity": 1.0792152881622314,
+    "vram_gb": 1.2355537414550781
+  }
+]

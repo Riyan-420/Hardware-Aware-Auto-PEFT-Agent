@@ -41,6 +41,9 @@ log = logging.getLogger(__name__)
 # Constants
 # ---------------------------------------------------------------------------
 MODEL_ID: str = "Qwen/Qwen2.5-7B-Instruct"
+_LOCAL_MODEL: Path = Path("models") / "Qwen2.5-7B-Instruct"
+# Use local directory if the model was downloaded there
+_MODEL_PATH: str = str(_LOCAL_MODEL) if _LOCAL_MODEL.exists() else MODEL_ID
 MAX_SEQ_LEN: int = 2048
 N_EVAL_STEPS: int = 50          # Steps for surrogate loss curve capture
 CHECKPOINT_DIR: Path = Path("checkpoints")
@@ -84,13 +87,19 @@ def load_base_model(config: PEFTConfig) -> tuple:
     Returns:
         (model, tokenizer) tuple ready for PEFT adapter injection.
     """
+    # Flush GPU memory before loading to prevent cross-trial OOM
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+        torch.cuda.synchronize()
+
     _load_unsloth()
 
     from unsloth import FastLanguageModel
 
-    log.info("Loading base model: %s (4-bit dynamic)", MODEL_ID)
+    log.info("Loading base model: %s (4-bit dynamic)", _MODEL_PATH)
     model, tokenizer = FastLanguageModel.from_pretrained(
-        model_name=MODEL_ID,
+        model_name=_MODEL_PATH,
         max_seq_length=MAX_SEQ_LEN,
         dtype=None,             # auto-detect: bf16 on Blackwell
         load_in_4bit=True,      # NF4 / NVFP4 quantisation
@@ -224,7 +233,9 @@ def train(
 
     step_losses: List[float] = []
 
-    class _LossCaptureCallback:
+    from transformers import TrainerCallback
+
+    class _LossCaptureCallback(TrainerCallback):
         """Inline callback to capture per-step CE loss for surrogate input."""
 
         def on_log(self, args, state, control, logs=None, **kwargs):

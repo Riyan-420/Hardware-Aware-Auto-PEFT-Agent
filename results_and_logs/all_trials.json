@@ -1,0 +1,424 @@
+[
+  {
+    "trial_id": 0,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.008208734914660454,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0836719274520874,
+    "peak_vram_gb": 1.2356071472167969,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_000\\adapter"
+  },
+  {
+    "trial_id": 1,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.017623431980609894,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0792152881622314,
+    "peak_vram_gb": 1.2355537414550781,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_001\\adapter"
+  },
+  {
+    "trial_id": 2,
+    "rank": 8,
+    "alpha": 32.0,
+    "dropout": 0.00949529092758894,
+    "modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "perplexity": 1.124952793121338,
+    "peak_vram_gb": 1.2362251281738281,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_002\\adapter"
+  },
+  {
+    "trial_id": 3,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0021104624029248953,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0824339389801025,
+    "peak_vram_gb": 1.3077735900878906,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_003\\adapter"
+  },
+  {
+    "trial_id": 4,
+    "rank": 16,
+    "alpha": 64.0,
+    "dropout": 0.002375449985265732,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.2160789966583252,
+    "peak_vram_gb": 1.3426246643066406,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_004\\adapter"
+  },
+  {
+    "trial_id": 5,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.02250000089406967,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0902891159057617,
+    "peak_vram_gb": 1.45269775390625,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_005\\adapter"
+  },
+  {
+    "trial_id": 6,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.4918594360351562,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_006\\adapter"
+  },
+  {
+    "trial_id": 7,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.73858642578125,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_007\\adapter"
+  },
+  {
+    "trial_id": 8,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.7768211364746094,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_008\\adapter"
+  },
+  {
+    "trial_id": 9,
+    "rank": 128,
+    "alpha": 511.97998046875,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.6235694885253906,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_009\\adapter"
+  },
+  {
+    "trial_id": 10,
+    "rank": 128,
+    "alpha": 510.1011657714844,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0811184644699097,
+    "peak_vram_gb": 1.6632804870605469,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_010\\adapter"
+  },
+  {
+    "trial_id": 11,
+    "rank": 128,
+    "alpha": 437.8459167480469,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0865751504898071,
+    "peak_vram_gb": 1.7046623229980469,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_011\\adapter"
+  },
+  {
+    "trial_id": 12,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.6671867370605469,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_012\\adapter"
+  },
+  {
+    "trial_id": 13,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.6594276428222656,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_013\\adapter"
+  },
+  {
+    "trial_id": 14,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.6809768676757812,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_014\\adapter"
+  },
+  {
+    "trial_id": 15,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.6724319458007812,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_015\\adapter"
+  },
+  {
+    "trial_id": 16,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.6560630798339844,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_016\\adapter"
+  },
+  {
+    "trial_id": 17,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.6596794128417969,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_017\\adapter"
+  },
+  {
+    "trial_id": 18,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0007670079939998686,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.081664800643921,
+    "peak_vram_gb": 1.6408805847167969,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_018\\adapter"
+  },
+  {
+    "trial_id": 19,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0018365787109360099,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0855404138565063,
+    "peak_vram_gb": 1.6238517761230469,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_019\\adapter"
+  },
+  {
+    "trial_id": 20,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.6094017028808594,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_020\\adapter"
+  },
+  {
+    "trial_id": 21,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.6274070739746094,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_021\\adapter"
+  },
+  {
+    "trial_id": 22,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.6373863220214844,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_022\\adapter"
+  },
+  {
+    "trial_id": 23,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.5927085876464844,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_023\\adapter"
+  },
+  {
+    "trial_id": 24,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.5857658386230469,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_024\\adapter"
+  },
+  {
+    "trial_id": 25,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.5849723815917969,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_025\\adapter"
+  },
+  {
+    "trial_id": 26,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.6551017761230469,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_026\\adapter"
+  },
+  {
+    "trial_id": 27,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.014763382263481617,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0862758159637451,
+    "peak_vram_gb": 1.6551017761230469,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_027\\adapter"
+  },
+  {
+    "trial_id": 28,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.6553459167480469,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_028\\adapter"
+  },
+  {
+    "trial_id": 29,
+    "rank": 128,
+    "alpha": 512.0,
+    "dropout": 0.0,
+    "modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "perplexity": 1.0812840461730957,
+    "peak_vram_gb": 1.6548576354980469,
+    "aborted": false,
+    "checkpoint": "checkpoints\\trial_029\\adapter"
+  }
+]
