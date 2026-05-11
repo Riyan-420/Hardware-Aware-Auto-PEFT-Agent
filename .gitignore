@@ -9,6 +9,10 @@ __pycache__/
 dist/
 build/
 
+# Local model / HF download tree (multi-GB; not for Git)
+models/
+unsloth_compiled_cache/
+
 # Model weights and large binaries
 checkpoints/
 *.bin
